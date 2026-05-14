@@ -1,0 +1,201 @@
+{#
+  MARLOW® — Homepage
+  Custom editorial + 3D homepage. Real commerce via Salla web components
+  (salla-products-list, salla-newsletter). Static editorial via theme assets.
+  | page.title string | page.slug string |
+#}
+{% extends "layouts.master" %}
+{% block content %}
+
+{# ===================== HERO ===================== #}
+<section id="mw-hero">
+  <div class="mw-hero-eyebrow" id="mwHeroEyebrow">FW24 Collection — Available Now</div>
+
+  <div class="mw-hero-stage" id="mwHeroStage">
+    <div class="mw-hero-ring"></div>
+    <div class="mw-hero-ring r2"></div>
+    <video class="mw-hero-video" id="mwHeroVideo" autoplay muted loop playsinline
+           poster="{{ 'images/marlow/poster.jpg' | asset }}">
+      <source src="{{ 'images/marlow/all-3d.mov' | asset }}" type="video/mp4">
+      <source src="{{ 'images/marlow/all-3d.mov' | asset }}" type="video/quicktime">
+    </video>
+    <div class="mw-hero-badge">
+      <svg viewBox="0 0 100 100">
+        <defs><path id="mwCirclePath" d="M50,50 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0"/></defs>
+        <text class="mw-hero-badge-text"><textPath href="#mwCirclePath">FIRST AND FOR MOST · EST 2021 · </textPath></text>
+      </svg>
+      <div class="mw-hero-badge-dot"></div>
+    </div>
+  </div>
+
+  <div class="mw-hero-wordmark" id="mwHeroWordmark">
+    <svg viewBox="0 0 614 110"><use href="#logo-marlow"/></svg>
+  </div>
+
+  <div class="mw-hero-sub" id="mwHeroSub">
+    <span class="mw-hero-sub-item">Unisex Streetwear</span>
+    <span class="mw-hero-sub-item"><b>Riyadh</b>, Saudi Arabia</span>
+    <span class="mw-hero-sub-item">First And For <b>Most</b></span>
+  </div>
+
+  <div class="mw-hero-actions" id="mwHeroActions">
+    <a href="#mw-shop" class="mw-btn mw-btn-primary">Explore FW24 →</a>
+    <a href="#mw-lookbook" class="mw-btn mw-btn-ghost">Watch Lookbook</a>
+  </div>
+
+  <div class="mw-scroll-cue" id="mwScrollCue">
+    <span>Scroll</span>
+    <div class="mw-scroll-line"></div>
+  </div>
+</section>
+
+{# ===================== TICKER ===================== #}
+<div class="mw-ticker">
+  <div class="mw-ticker-track" id="mwTickerTrack"></div>
+</div>
+
+{# ===================== MANIFESTO ===================== #}
+<section id="mw-manifesto" class="mw-pad">
+  <div class="mw-reveal" style="display:flex;justify-content:center;margin-bottom:30px;">
+    <span class="mw-tag">The Brand</span>
+  </div>
+  <h2 class="mw-manifesto-big mw-reveal d1">Born to <em>carry</em> the future of fashion.</h2>
+  <p class="mw-manifesto-body mw-reveal d2">
+    {{ store.name }} is a Riyadh-born unisex label built on a flexible, futuristic-classic identity.
+    A wardrobe engineered for movement — raw, considered, and made to last.
+    Transformative. Sustainable. First and for most.
+  </p>
+  <div class="mw-manifesto-stats mw-reveal d3">
+    <div class="mw-stat"><div class="mw-stat-num">2021</div><div class="mw-stat-label">Established</div></div>
+    <div class="mw-stat"><div class="mw-stat-num">FW24</div><div class="mw-stat-label">Current Drop</div></div>
+    <div class="mw-stat"><div class="mw-stat-num">100%</div><div class="mw-stat-label">Unisex</div></div>
+    <div class="mw-stat"><div class="mw-stat-num">RUH</div><div class="mw-stat-label">Riyadh KSA</div></div>
+  </div>
+</section>
+
+{# ===================== SHOP / THE DROP — real products ===================== #}
+<section id="mw-shop" class="mw-pad mw-shop">
+  <div class="mw-shop-head">
+    <div>
+      <div class="mw-tag mw-reveal">FW24 · The Drop</div>
+      <h2 class="mw-heading mw-reveal d1">SHOP NOW</h2>
+    </div>
+    <a href="{{ link('products') }}" class="mw-shop-link mw-reveal d2">View All →</a>
+  </div>
+  <div class="mw-reveal d1">
+    {# Salla web component — pulls real store products #}
+    <salla-products-list
+      source="latest"
+      limit="8"
+      class="mw-products">
+    </salla-products-list>
+  </div>
+</section>
+
+{# ===================== COLLECTIONS ===================== #}
+<section id="mw-collections" class="mw-pad">
+  <div class="mw-tag mw-reveal">Archive</div>
+  <h2 class="mw-heading mw-reveal d1" style="margin-bottom:50px;">COLLECTIONS</h2>
+  <div class="mw-coll-grid">
+    <a href="{{ link('products') }}" class="mw-coll-card mw-reveal">
+      <img src="{{ 'images/marlow/villa-3.jpg' | asset }}" alt="SS24" loading="lazy">
+      <div class="mw-coll-overlay"></div>
+      <div class="mw-coll-meta">
+        <div class="mw-coll-season">Season 01</div>
+        <div class="mw-coll-name">SS24</div>
+        <div class="mw-coll-link">Explore →</div>
+      </div>
+    </a>
+    <a href="{{ link('products') }}" class="mw-coll-card mw-reveal d1">
+      <img src="{{ 'images/marlow/villa-1.jpg' | asset }}" alt="FW24" loading="lazy">
+      <div class="mw-coll-overlay"></div>
+      <div class="mw-coll-meta">
+        <div class="mw-coll-season">Season 02</div>
+        <div class="mw-coll-name">FW24</div>
+        <div class="mw-coll-link">Explore →</div>
+      </div>
+    </a>
+    <a href="{{ link('products') }}" class="mw-coll-card mw-reveal d2">
+      <img src="{{ 'images/marlow/look-5.jpg' | asset }}" alt="New Arrivals" loading="lazy">
+      <div class="mw-coll-overlay"></div>
+      <div class="mw-coll-meta">
+        <div class="mw-coll-season">Latest Drop</div>
+        <div class="mw-coll-name">New Arrivals</div>
+        <div class="mw-coll-link">Explore →</div>
+      </div>
+    </a>
+  </div>
+</section>
+
+{# ===================== LOOKBOOK ===================== #}
+<section id="mw-lookbook" class="mw-pad mw-lookbook">
+  <div class="mw-tag mw-reveal">Motion</div>
+  <h2 class="mw-heading mw-reveal d1">LOOKBOOK</h2>
+  <div class="mw-look-grid">
+    <div class="mw-look-tile tall mw-reveal">
+      <img src="{{ 'images/marlow/look-1.jpg' | asset }}" alt="MARLOW Lookbook" loading="lazy">
+      <div class="mw-look-label">FW24 — Editorial</div>
+      <div class="mw-look-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+    </div>
+    <div class="mw-look-col">
+      <div class="mw-look-tile mw-reveal d1">
+        <img src="{{ 'images/marlow/villa-2.jpg' | asset }}" alt="MARLOW Villa" loading="lazy">
+        <div class="mw-look-label">The Villa</div>
+      </div>
+      <div class="mw-look-tile mw-reveal d2">
+        <img src="{{ 'images/marlow/look-8.jpg' | asset }}" alt="MARLOW Street" loading="lazy">
+        <div class="mw-look-label">Riyadh — Street</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{# ===================== BENTO GALLERY ===================== #}
+<section id="mw-gallery" class="mw-pad" style="padding-top:0;">
+  <div class="mw-tag mw-reveal">@official.marlow</div>
+  <h2 class="mw-heading mw-reveal d1">THE FEED</h2>
+  <div class="mw-bento">
+    <div class="mw-bento-item b-big mw-reveal"><img src="{{ 'images/marlow/villa-5.jpg' | asset }}" alt="MARLOW" loading="lazy"><span class="mw-bento-cap">Villa Series</span></div>
+    <div class="mw-bento-item mw-reveal d1"><img src="{{ 'images/marlow/look-2.jpg' | asset }}" alt="MARLOW" loading="lazy"><span class="mw-bento-cap">FW24</span></div>
+    <div class="mw-bento-item mw-reveal d1"><img src="{{ 'images/marlow/look-6.jpg' | asset }}" alt="MARLOW" loading="lazy"><span class="mw-bento-cap">Lookbook</span></div>
+    <div class="mw-bento-item b-wide mw-reveal d2"><img src="{{ 'images/marlow/villa-7.jpg' | asset }}" alt="MARLOW" loading="lazy"><span class="mw-bento-cap">Editorial</span></div>
+    <div class="mw-bento-item b-tall mw-reveal d2"><img src="{{ 'images/marlow/look-10.jpg' | asset }}" alt="MARLOW" loading="lazy"><span class="mw-bento-cap">Unisex</span></div>
+    <div class="mw-bento-item mw-reveal d3"><img src="{{ 'images/marlow/look-4.jpg' | asset }}" alt="MARLOW" loading="lazy"><span class="mw-bento-cap">Street</span></div>
+    <div class="mw-bento-item mw-reveal d3"><img src="{{ 'images/marlow/villa-9.jpg' | asset }}" alt="MARLOW" loading="lazy"><span class="mw-bento-cap">Riyadh</span></div>
+  </div>
+</section>
+
+{# ===================== MARLOW CLUB — newsletter ===================== #}
+<section id="mw-club" class="mw-pad mw-club">
+  <div class="mw-club-wrap">
+    <div class="mw-club-left">
+      <div class="mw-tag mw-reveal">Membership</div>
+      <h2 class="mw-club-title mw-reveal d1">MARLOW<br>CLUB®</h2>
+      <p class="mw-club-body mw-reveal d2">
+        A community of individuals who move with intention. Members get first access
+        to new drops, exclusive offers, and members-only releases — from Riyadh to the world.
+      </p>
+      <div class="mw-club-est mw-reveal d2">EST. 2021 · RIYADH · مارلو</div>
+    </div>
+    <div class="mw-terminal mw-reveal d1">
+      <div class="mw-terminal-bar">
+        <span class="mw-terminal-dot live"></span>
+        <span class="mw-terminal-dot"></span>
+        <span class="mw-terminal-dot"></span>
+        <span class="mw-terminal-title">marlow_club — access</span>
+      </div>
+      <div class="mw-terminal-body">
+        <div class="mw-terminal-line"><span class="prompt">marlow@riyadh:~$</span> ./join_club</div>
+        <div class="mw-terminal-line"><span class="out">› Initializing MARLOW CLUB® access...</span></div>
+        <div class="mw-terminal-line"><span class="out">› Enter credentials to continue:</span></div>
+        {# Salla newsletter web component — real subscriptions #}
+        <salla-newsletter class="mw-terminal-newsletter"></salla-newsletter>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+{% block scripts %}
+    <script defer src="{{ 'home.js' | asset }}"></script>
+{% endblock %}

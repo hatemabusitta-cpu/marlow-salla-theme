@@ -1,0 +1,58 @@
+{#
+  MARLOW® — Footer
+  Keeps Salla components: salla-menu, salla-social, salla-payments, salla-contacts, salla-trust-badges
+#}
+<footer class="store-footer mw-footer">
+  <div class="mw-footer-inner">
+
+    <div class="mw-footer-top">
+      {# brand column #}
+      <div class="mw-footer-brand">
+        <a href="{{ link('/') }}" aria-label="{{ store.name }}">
+          <svg class="mw-footer-logo" viewBox="0 0 614 110"><use href="#logo-marlow"/></svg>
+        </a>
+        <div class="mw-footer-tagline">First And For Most · Riyadh</div>
+        {% if store.description %}
+          <p class="mw-footer-desc">{{ store.description|raw }}</p>
+        {% endif %}
+        <div class="mw-footer-social">
+          <salla-social></salla-social>
+        </div>
+      </div>
+
+      {# pages links — Salla menu #}
+      <div class="mw-footer-col">
+        <h4>{{ trans('blocks.footer.pages_links') }}</h4>
+        <salla-menu source="footer" with-cookie-preferences></salla-menu>
+      </div>
+
+      {# contacts #}
+      <div class="mw-footer-col">
+        <h4>Contact</h4>
+        <salla-contacts></salla-contacts>
+      </div>
+
+      {# trust + tax #}
+      <div class="mw-footer-col">
+        <h4>Trust</h4>
+        <div class="mw-footer-trust">
+          <salla-trust-badges dark></salla-trust-badges>
+          {% if store.settings.tax.number %}
+            <div class="mw-footer-tax">
+              <p>{{ trans('common.elements.tax_number') }}</p>
+              <b>{{ store.settings.tax.number }}</b>
+            </div>
+          {% endif %}
+        </div>
+        <salla-apps-icons></salla-apps-icons>
+      </div>
+    </div>
+
+    <div class="mw-footer-bottom">
+      <span class="mw-footer-copy">{% hook copyright %}</span>
+      <salla-payments class="mw-footer-pay"></salla-payments>
+      <span class="mw-footer-ar">مارلو · الرياض</span>
+    </div>
+
+  </div>
+</footer>

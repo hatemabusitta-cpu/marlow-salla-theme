@@ -1,0 +1,140 @@
+{# ===========================================================================
+   MARLOW® — Salla Twilight Theme — Master Layout
+   Riyadh-based unisex luxury streetwear. First And For Most.
+   Built on Theme Raed base. Shared vars: store, theme, language, user, page
+   =========================================================================== #}
+<!DOCTYPE html>
+<html lang="{{ language.code }}" dir="{{ theme.is_rtl ? 'rtl' : 'ltr' }}">
+<!-- بسم الله الرحمن الرحيم -->
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {{ theme.settings.set('placeholder', 'images/placeholder.png') }}
+
+    <script defer data-cfasync="false" crossorigin="anonymous" src="{{ 'product-card.js'|asset }}"></script>
+    <script defer src="{{ 'main-menu.js'|asset }}"></script>
+    {% if theme.settings.get('enable_add_product_toast', true) %}
+        <script defer src="{{ 'add-product-toast.js'|asset }}"></script>
+    {% endif %}
+
+    {% block head_scripts %}{% endblock %}
+
+    <script data-cfasync="false">
+        window.header_is_sticky = "{{theme.settings.get('header_is_sticky', 'Default Value')}}"
+        window.imageZoom = "{{theme.settings.get('imageZoom')}}"
+        window.can_access_wallet = {{ user.can_access_wallet | json_encode }}
+        window.enable_more_menu = "{{ theme.settings.get('enable_more_menu', true) }}"
+        window.enable_add_product_toast = "{{ theme.settings.get('enable_add_product_toast', true) }}"
+    </script>
+
+    {# ---- MARLOW brand fonts: Palatino (hybrid system) + TheSans→Mulish + Greta Arabic→IBM Plex Sans Arabic ---- #}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@300;400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+    {% hook 'head:start' %}
+    {% hook head %}
+    {% block styles %}{% endblock %}
+    <link rel="stylesheet" href="{{ 'app.css' | asset }}">
+    <link rel="stylesheet" href="{{ theme.font.path|cdn }}"/>
+    <link rel="stylesheet" href="{{ 'fonts/sallaicons.css'|cdn }}"/>
+
+    <style>
+        :root {
+            --font-main: '{{theme.font.name}}';
+            --color-primary: {{ theme.color.primary }};
+            --color-primary-dark: {{ theme.color.darker(0.15) }};
+            --color-primary-light: {{ theme.color.lighter(0.15) }};
+            --color-primary-reverse: {{ theme.color.reverse_text }};
+            /* MARLOW brand tokens */
+            --mw-black: #000000;
+            --mw-cream: #F4E3CF;
+            --mw-white: #ffffff;
+            --mw-grey: #8a8a8a;
+            --mw-dim: #1a1a1a;
+            /* Brand typography — Palatino (hybrid system stack) + TheSans->Mulish + Greta Arabic->IBM Plex Sans Arabic */
+            --mw-font-display: 'Palatino', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+            --mw-font-body: 'Mulish', 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, sans-serif;
+            --mw-font-mono: 'Space Mono', monospace;
+            --mw-font-ar: 'IBM Plex Sans Arabic', 'Mulish', sans-serif;
+        }
+        :lang(ar), [dir="rtl"] .theme-marlow, .theme-marlow:lang(ar) { font-family: var(--mw-font-ar); }
+    </style>
+    {# tracking services, custom css feature. #}
+    {% hook 'head:end' %}
+</head>
+<body id="app" class="theme-marlow overflow-x-hidden {% hook 'body:classes' %}
+  {{ theme.settings.get('footer_is_dark') ? ' footer-is-dark' : ' footer-is-light' }}
+  {{ theme.settings.get('topnav_is_dark') ? ' topnav-is-dark' : '' }}
+  {{ theme.settings.get('sticky_add_to_cart') ? ' is-sticky-product-bar' : '' }}
+  ">
+<noscript>
+    To get full functionality of this site you need to enable JavaScript. Here is how
+    <a href="https://www.enable-javascript.com/" rel="noreferrer"
+       target="_blank">To enable JavaScript on webpage</a>.
+</noscript>
+
+{# ===== MARLOW SVG LOGO SYMBOL (solid-circle O, blocky custom letterforms) ===== #}
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+<defs>
+<symbol id="logo-marlow" viewBox="0 0 614 110" preserveAspectRatio="xMidYMid meet">
+  <polygon points="0,110 0,0 22,0 50,60 78,0 100,0 100,110 80,110 62,68 50,80 38,68 20,110"/>
+  <path fill-rule="evenodd" d="M108,110 L147,0 H161 L200,110 H181 L154,20 L127,110 Z M134,66 H174 V82 H134 Z"/>
+  <rect x="208" y="0" width="22" height="110"/>
+  <path fill-rule="evenodd" d="M230,0 H266 C288,0 296,14 296,28 C296,46 286,58 266,58 H230 Z M230,13 H262 C278,13 282,21 282,28 C282,38 274,45 262,45 H230 Z"/>
+  <polygon points="252,58 292,110 276,110 240,64 240,58"/>
+  <rect x="305" y="0" width="22" height="110"/>
+  <rect x="305" y="90" width="74" height="20"/>
+  <circle cx="441" cy="55" r="54"/>
+  <polygon points="503,0 547,0 553,14 559,0 614,0 614,110 592,110 558,36 524,110 503,110"/>
+</symbol>
+</defs>
+</svg>
+
+{# ===== MARLOW custom cursor ===== #}
+<div class="mw-cursor" id="mwCursor"></div>
+<div class="mw-cursor-ring" id="mwCursorRing"></div>
+
+{# ===== MARLOW preloader ===== #}
+<div id="mwPreloader">
+  <div class="mw-pre-logo"><svg viewBox="0 0 614 110"><use href="#logo-marlow"/></svg></div>
+  <div class="mw-pre-bar"><div class="mw-pre-bar-fill" id="mwPreBarFill"></div></div>
+  <div class="mw-pre-meta">
+    <span>{{ store.name }} · RIYADH</span>
+    <span class="mw-pre-count" id="mwPreCount">000</span>
+  </div>
+</div>
+
+{# ===== MARLOW Three.js background canvas ===== #}
+<canvas id="mw-bg-canvas" aria-hidden="true"></canvas>
+
+<div class="app-inner flex flex-col min-h-full">
+    {% hook 'body:start' %}
+    {% component 'header.header' %}
+    <main id="main-content" role="main">
+    {% block content %}{% endblock %}
+    </main>
+    {% component 'footer.footer' %}
+</div>
+{% hook 'body:end' %}
+{% if theme.settings.get('enable_add_product_toast', true) %}
+    <salla-add-product-toast></salla-add-product-toast>
+{% endif %}
+<script defer crossorigin="anonymous" src="{{ 'app.js' | asset }}"></script>
+
+{# Twilight Components #}
+<salla-offer-modal></salla-offer-modal>
+<salla-search></salla-search>
+<salla-login-modal></salla-login-modal>
+{% if store.scope %}
+    <salla-scopes selection="{{ store.scope.display_as == 'popup' ? 'mandatory' : 'optional' }}"></salla-scopes>
+{% endif %}
+
+{# ===== MARLOW: Three.js (CDN) + theme interactions ===== #}
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script defer src="{{ 'marlow.js' | asset }}"></script>
+
+{% block scripts %}{% endblock %}
+</body>
+</html>

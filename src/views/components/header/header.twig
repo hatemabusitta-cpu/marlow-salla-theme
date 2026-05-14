@@ -1,0 +1,52 @@
+{#
+  MARLOW® — Header / floating glassmorphism nav dock
+  Keeps Salla components: salla-search, salla-cart-summary, salla-user-menu, custom-main-menu
+  | cart.items_count int | cart.total string |
+#}
+<header class="store-header mw-header">
+  <nav class="mw-nav" id="mwNav" aria-label="Main navigation">
+
+    {# mobile burger #}
+    <a class="mw-nav-burger lg:hidden" href="#mobile-menu" aria-label="Open menu">
+      <i class="sicon-menu"></i>
+    </a>
+
+    {# brand #}
+    <a class="mw-nav-logo" href="{{ store.url }}" aria-label="{{ store.name }}">
+      <svg viewBox="0 0 614 110"><use href="#logo-marlow"/></svg><sup>®</sup>
+      {% if is_page('index') %}
+        <h1 class="sr-only">{{ store.name }}</h1>
+      {% else %}
+        <h2 class="sr-only">{{ store.name }}</h2>
+      {% endif %}
+    </a>
+
+    <span class="mw-nav-divider"></span>
+
+    {# primary links — Salla mega-menu #}
+    <div class="mw-nav-links">
+      <custom-main-menu></custom-main-menu>
+    </div>
+
+    <span class="mw-nav-divider mw-nav-divider--right"></span>
+
+    {# actions #}
+    <div class="mw-nav-actions">
+      {% if store.settings.is_multilingual or store.settings.currencies_enabled %}
+        <salla-localization-modal show-trigger class="mw-nav-loc"></salla-localization-modal>
+      {% endif %}
+
+      <button class="mw-nav-icon" onclick="salla.event.dispatch('search::open')" aria-label="Search">
+        <i class="sicon-search"></i>
+      </button>
+
+      <salla-user-menu avatar-only show-header show-trigger class="mw-nav-user"></salla-user-menu>
+
+      <salla-cart-summary class="mw-nav-cart">
+        <i slot="icon" class="sicon-shopping-bag"></i>
+      </salla-cart-summary>
+
+      <a href="{{ link('/') }}#mw-club" class="mw-nav-cta">Join Club</a>
+    </div>
+  </nav>
+</header>
